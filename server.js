@@ -78,8 +78,8 @@ Original Source Text (${data.ogLang}): "${data.text}"`;
       timestamp: new Date().toISOString()
     };
 
-    // Broadcast the translated payload to everyone in the room including sender
-    io.to(data.roomId).emit('receive_message', translatedPayload);
+    // Broadcast translated payload to everyone EXCEPT sender (sender already sees it via optimistic update)
+    socket.broadcast.to(data.roomId).emit('receive_message', translatedPayload);
   });
 
   socket.on('disconnect', () => {
